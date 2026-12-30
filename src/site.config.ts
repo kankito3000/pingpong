@@ -10,8 +10,16 @@ export const site = {
     "Ping Pong Unit is a field guide to outdoor ping pong: where to play, what to carry and who you'll meet at the table.",
   /** Shown on the home table, one sentence per half. */
   hero: ["Find a table.", "Bring a ball."] as const,
-  /** Set NEXT_PUBLIC_SITE_URL in Vercel once the domain is bought. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  /**
+   * The public address. Set NEXT_PUBLIC_SITE_URL in Vercel once the domain is bought.
+   * Until then, on Vercel it falls back to the project's own vercel.app address.
+   */
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000")
+  ).replace(/\/$/, ""),
   locale: "en",
   /**
    * The site stays hidden from search engines until this is "true".
