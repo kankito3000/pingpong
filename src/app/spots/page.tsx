@@ -4,7 +4,6 @@ import { SpotList } from "@/components/SpotList";
 import { getCities, getSpots } from "@/lib/content";
 import { plural } from "@/lib/format";
 import { pageMeta } from "@/lib/seo";
-import { site } from "@/site.config";
 
 export const metadata = pageMeta({
   title: "Spots",
@@ -20,9 +19,9 @@ export default function Page() {
       <PageIntro title="Spots">
         <p>
           Public tables worth the trip, city by city. For every table everywhere, use{" "}
-          <a href={site.map.url} rel="noopener" className="link">
-            {site.map.name}
-          </a>
+          <Link href="/map" className="link">
+            the map
+          </Link>
           .
         </p>
       </PageIntro>

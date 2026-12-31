@@ -4,7 +4,7 @@ import { abs } from "@/lib/seo";
 
 /* Built from the same files as the pages. Drafts stay out until they are published. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const fixed = ["/", "/spots", ...sections.map((s) => `/${s}`), "/about"].map((path) => ({
+  const fixed = ["/", "/spots", "/map", ...sections.map((s) => `/${s}`), "/about"].map((path) => ({
     url: abs(path),
   }));
   const cities = getCities().map((c) => ({ url: abs(`/spots/${c.slug}`) }));

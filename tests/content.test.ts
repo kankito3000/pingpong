@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { getAllArticles, getCities, getSpots, sections } from "@/lib/content";
+import { FIELDS } from "@/lib/tableMap";
 import { unit } from "@/site.config";
+import mapTables from "../public/map-tables.json";
 
 /* These run on `npm test` and catch content mistakes before they reach the site. */
 
@@ -31,6 +33,7 @@ describe("content", () => {
     const known = new Set([
       "/",
       "/spots",
+      "/map",
       "/about",
       "/brand",
       ...sections.map((s) => `/${s}`),
@@ -40,6 +43,19 @@ describe("content", () => {
     ]);
     const bodies = [...cities, ...spots, ...articles].map((x) => x.body).join("\n");
     for (const [, href] of bodies.matchAll(/\]\((\/[^)#\s]*)/g)) expect(known.has(href), href).toBe(true);
+  });
+});
+
+describe("the map data", () => {
+  it("holds a position, a table count and type flags for every spot", () => {
+    expect(mapTables.length % FIELDS).toBe(0);
+    expect(mapTables.length / FIELDS).toBeGreaterThan(20000);
+    let bad = 0;
+    for (let i = 0; i < mapTables.length; i += FIELDS) {
+      const [lat, lon, tables, flags] = mapTables.slice(i, i + FIELDS);
+      if (!(Math.abs(lat) < 85 && Math.abs(lon) <= 180 && tables >= 1 && flags >= 1 && flags < 32)) bad++;
+    }
+    expect(bad).toBe(0);
   });
 });
 

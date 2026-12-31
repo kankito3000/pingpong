@@ -24,6 +24,9 @@ export function GET() {
       ? articles.map((a) => `- [${a.title}](${abs(a.href)}): ${a.description}`)
       : ["- None published yet."]),
     "",
+    "## Map",
+    `- [Map of ping pong tables worldwide](${abs("/map")}): spots from ${site.map.name} by ${site.map.author}`,
+    "",
     "## About",
     `- [About ${site.name}](${abs("/about")})`,
     "",
