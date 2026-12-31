@@ -10,18 +10,18 @@ export function NewsletterForm() {
 
   if (state.status === "ok") {
     return (
-      <p role="status" className="text-subhead">
+      <p role="status" className="text-heading">
         {state.message}
       </p>
     );
   }
 
   return (
-    <form action={action} className="max-w-[30rem]" noValidate>
+    <form action={action} className="max-w-[34rem]" noValidate>
       <label htmlFor="email" className="block text-small text-steel">
         Email address
       </label>
-      <div className="mt-1 flex items-stretch gap-3">
+      <div className="mt-1 flex items-stretch gap-6">
         <input
           id="email"
           name="email"
@@ -29,7 +29,7 @@ export function NewsletterForm() {
           autoComplete="email"
           required
           aria-describedby="email-note"
-          className="min-w-0 flex-1 border-b-2 border-ink bg-transparent py-2.5 text-subhead placeholder:text-steel focus:outline-none focus-visible:shadow-[0_2px_0_0_var(--color-ink)]"
+          className="min-w-0 flex-1 rounded-none border-b border-ink bg-transparent py-3 text-body placeholder:text-steel focus:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-ink)]"
           placeholder="you@example.com"
         />
         {/* Honeypot: hidden from people, irresistible to bots. */}
@@ -37,12 +37,12 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={pending}
-          className="bg-ink px-5 text-body font-medium text-ground transition-opacity hover:opacity-80 disabled:opacity-50"
+          className="link min-h-11 cursor-pointer font-medium disabled:text-steel"
         >
           {pending ? "Signing up" : "Sign up"}
         </button>
       </div>
-      <p id="email-note" role={state.status === "error" ? "alert" : undefined} className="mt-2 min-h-5 text-small text-steel">
+      <p id="email-note" role={state.status === "error" ? "alert" : undefined} className="mt-3 min-h-6 text-small text-steel">
         {state.message ?? "One email when a new city or guide goes up. Nothing else."}
       </p>
     </form>

@@ -16,7 +16,7 @@ export function Nav() {
 export function NavLinks({ current }: { current?: string }) {
   return (
     <nav aria-label="Main">
-      <ul className="flex items-center justify-between gap-x-3 text-small font-medium md:justify-end md:gap-x-8 md:text-body">
+      <ul className="flex items-center justify-between gap-x-3 text-small md:justify-end md:gap-x-10">
         {site.nav.map((item) => {
           const active = current === item.href || current?.startsWith(`${item.href}/`);
           return (
@@ -27,7 +27,7 @@ export function NavLinks({ current }: { current?: string }) {
                 className="group relative inline-flex items-center py-2"
               >
                 {active && <span className="ball absolute -left-3 top-1/2 size-[7px] -translate-y-1/2" />}
-                <span className="underline-offset-[0.3em] decoration-2 group-hover:underline">
+                <span className="underline-offset-[0.3em] decoration-1 group-hover:underline">
                   {item.label}
                 </span>
               </Link>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PageIntro } from "@/components/PageIntro";
+import { PageIntro, Section } from "@/components/PageIntro";
 import { SpotList } from "@/components/SpotList";
 import { getCities, getSpots } from "@/lib/content";
 import { plural } from "@/lib/format";
@@ -26,24 +26,23 @@ export default function Page() {
         </p>
       </PageIntro>
 
-      <div className="space-y-[var(--section)]">
-        {cities.map((city) => {
-          const spots = getSpots(city.slug);
-          return (
-            <section key={city.slug} className="wrap" aria-labelledby={`city-${city.slug}`}>
-              <div className="mb-5 flex items-baseline justify-between gap-6 md:mb-7">
-                <h2 id={`city-${city.slug}`} className="text-heading">
-                  <Link href={`/spots/${city.slug}`} className="underline-offset-[0.15em] decoration-2 hover:underline">
-                    {city.name}
-                  </Link>
-                </h2>
-                <p className="nums text-small text-steel md:text-body">{plural(spots.length, "spot")}</p>
-              </div>
-              <SpotList spots={spots} />
-            </section>
-          );
-        })}
-      </div>
+      {cities.map((city) => {
+        const spots = getSpots(city.slug);
+        return (
+          <Section
+            key={city.slug}
+            id={`city-${city.slug}`}
+            title={
+              <Link href={`/spots/${city.slug}`} className="decoration-1 underline-offset-[0.2em] hover:underline">
+                {city.name}
+              </Link>
+            }
+            action={plural(spots.length, "spot")}
+          >
+            <SpotList spots={spots} />
+          </Section>
+        );
+      })}
     </>
   );
 }

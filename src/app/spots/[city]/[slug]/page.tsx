@@ -4,16 +4,16 @@ import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Film } from "@/components/Film";
 import { JsonLd } from "@/components/JsonLd";
-import { Section } from "@/components/PageIntro";
+import { PageIntro, Section } from "@/components/PageIntro";
 import { Sources } from "@/components/Sources";
 import { SpecList } from "@/components/SpecList";
 import { SpotList } from "@/components/SpotList";
-import { SpotStatus } from "@/components/Status";
 import { TablePlan } from "@/components/TablePlan";
 import { getCity, getSpot, getSpots } from "@/lib/content";
 import { plural, sentenceCase } from "@/lib/format";
 import { Mdx } from "@/lib/mdx";
 import { breadcrumbLd, pageMeta, spotLd } from "@/lib/seo";
+import { spotStatus } from "@/lib/status";
 import { site } from "@/site.config";
 
 /*
@@ -55,114 +55,113 @@ export default async function Page({ params }: PageProps<"/spots/[city]/[slug]">
 
   return (
     <>
-      <article className="wrap pt-10 md:pt-20">
-        <Breadcrumb trail={trail} />
-        <header className="mt-5 md:mt-8">
-          <h1 className="text-title">{spot.name}</h1>
-          <p className="mt-6 max-w-[42rem] text-lead md:mt-8">{spot.summary}</p>
-        </header>
+      <article className="stack">
+        <PageIntro title={spot.name} before={<Breadcrumb trail={trail} />}>
+          <p>{spot.summary}</p>
+        </PageIntro>
 
-        {/* Phone order: plate, facts, notes. Wide screens: plate and notes left, facts right. */}
-        <div className="grid-page mt-10 gap-y-10 md:mt-14">
-          {/* The plate: a photo once there is one, the plan drawing until then. Always table-shaped. */}
-          <figure className="col-span-full md:col-span-7">
-            <div className="relative aspect-table bg-line">
-              {spot.cover ? (
+        {/* A photo once there is one, the plan drawing until then. Always table-shaped. */}
+        <figure className="wrap">
+          {spot.cover ? (
+            <>
+              <div className="relative aspect-table">
                 <Image
                   src={spot.cover.src}
                   alt={spot.cover.alt}
                   fill
                   priority
-                  sizes="(min-width: 48rem) 58vw, 100vw"
+                  sizes="100vw"
                   className="object-cover"
                 />
-              ) : (
-                <TablePlan tables={spot.tables} className="absolute inset-0 size-full" />
-              )}
-            </div>
-            <figcaption className="mt-2 flex justify-between gap-4 text-note text-steel">
-              <span>
-                {spot.cover
-                  ? (spot.cover.credit ?? "")
-                  : spot.tables
-                    ? `Plan: ${plural(spot.tables, "table")}, drawn to scale. Positions are not surveyed.`
-                    : "Plan: table count not confirmed."}
-              </span>
-              <span className="nums shrink-0">{spot.code}</span>
-            </figcaption>
-          </figure>
-
-          <aside className="col-span-full md:col-span-4 md:col-start-9 md:row-span-2" aria-label="Facts">
-            <SpecList
-              items={[
-                { term: "Tables", value: spot.tables },
-                { term: "Net", value: spot.net && sentenceCase(spot.net) },
-                { term: "Surface", value: spot.surface && sentenceCase(spot.surface) },
-                { term: "Light after dark", value: spot.lit === null ? null : spot.lit ? "Yes" : "No" },
-                { term: "Wind", value: spot.wind && sentenceCase(spot.wind) },
-                { term: "Best time", value: spot.bestTime },
-                { term: "Regulars", value: spot.crowd },
-                { term: "Access", value: spot.access },
-                { term: "Where", value: [spot.address, spot.district].filter(Boolean).join(". ") || null },
-                { term: "Status", value: <SpotStatus status={spot.status} checkedOn={spot.checkedOn} /> },
-              ]}
-            />
-            <ul className="mt-6 space-y-2">
-              <li>
-                <a href={maps} rel="noopener" className="link font-medium">
-                  Open in Google Maps
-                </a>
-              </li>
-              <li>
-                <a href={city.mapUrl ?? site.map.url} rel="noopener" className="link font-medium">
-                  Find it on {site.map.name}
-                </a>
-              </li>
-            </ul>
-          </aside>
-
-          <div className="col-span-full md:col-span-7">
-            {spot.video && (
-              <div className="mb-10 md:mb-14">
-                <Film youtube={spot.video.youtube} title={spot.video.title} />
               </div>
-            )}
+              {spot.cover.credit && (
+                <figcaption className="mt-3 text-small text-steel">{spot.cover.credit}</figcaption>
+              )}
+            </>
+          ) : (
+            <div className="halves items-end">
+              <figcaption className="max-w-[20rem] text-small text-steel max-md:order-last">
+                {spot.tables
+                  ? `Plan: ${plural(spot.tables, "table")}, drawn to scale. Positions are not surveyed.`
+                  : "Plan: table count not confirmed."}
+              </figcaption>
+              <TablePlan tables={spot.tables} className="block w-full" />
+            </div>
+          )}
+        </figure>
 
+        <Section id="facts" title="Facts">
+          <SpecList
+            items={[
+              { term: "Tables", value: spot.tables },
+              { term: "Net", value: spot.net && sentenceCase(spot.net) },
+              { term: "Surface", value: spot.surface && sentenceCase(spot.surface) },
+              { term: "Light after dark", value: spot.lit === null ? null : spot.lit ? "Yes" : "No" },
+              { term: "Wind", value: spot.wind && sentenceCase(spot.wind) },
+              { term: "Best time", value: spot.bestTime },
+              { term: "Regulars", value: spot.crowd },
+              { term: "Access", value: spot.access },
+              { term: "Where", value: [spot.address, spot.district].filter(Boolean).join(". ") || null },
+              { term: "Status", value: spotStatus(spot) },
+              { term: "Code", value: spot.code },
+            ]}
+          />
+          <ul className="mt-[var(--apart)] space-y-3">
+            <li>
+              <a href={maps} rel="noopener" className="link">
+                Open in Google Maps
+              </a>
+            </li>
+            <li>
+              <a href={city.mapUrl ?? site.map.url} rel="noopener" className="link">
+                Find it on {site.map.name}
+              </a>
+            </li>
+          </ul>
+        </Section>
+
+        {spot.video && (
+          <div className="wrap">
+            <Film youtube={spot.video.youtube} title={spot.video.title} />
+          </div>
+        )}
+
+        {spot.body.trim() && (
+          <Section id="notes" title="Notes">
             <div className="prose">
               <Mdx source={spot.body} />
             </div>
+          </Section>
+        )}
 
-            {spot.photos.length > 0 && (
-              <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-14 md:gap-6">
-                {spot.photos.map((photo) => (
-                  <li key={photo.src}>
-                    <figure>
-                      <div className="relative aspect-table bg-line">
-                        <Image
-                          src={photo.src}
-                          alt={photo.alt}
-                          fill
-                          sizes="(min-width: 48rem) 28vw, (min-width: 40rem) 50vw, 100vw"
-                          className="object-cover"
-                        />
-                      </div>
-                      {photo.credit && <figcaption className="mt-2 text-note text-steel">{photo.credit}</figcaption>}
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <Sources sources={spot.sources} />
-          </div>
-        </div>
+        {spot.photos.length > 0 && (
+          <ul className="wrap halves">
+            {spot.photos.map((photo) => (
+              <li key={photo.src}>
+                <figure>
+                  <div className="relative aspect-table">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(min-width: 48rem) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  {photo.credit && <figcaption className="mt-3 text-small text-steel">{photo.credit}</figcaption>}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <Sources sources={spot.sources} />
       </article>
 
       {others.length > 0 && (
-        <div className="mt-[var(--section)]">
-          <Section id="more-spots" title={`More spots in ${city.name}`}>
-            <SpotList spots={others} />
-          </Section>
-        </div>
+        <Section id="more-spots" title={`More spots in ${city.name}`}>
+          <SpotList spots={others} />
+        </Section>
       )}
 
       <JsonLd data={spotLd(spot, city)} />

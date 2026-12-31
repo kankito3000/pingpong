@@ -5,7 +5,7 @@ import { site } from "@/site.config";
 
 /*
   Share images (the card shown when a link is posted in a chat or on social media).
-  One template for every page: concrete grey, the title, the wordmark, one ball.
+  One template for every page: open ground, the title, the wordmark, one ball.
 */
 
 export const ogSize = { width: 1200, height: 630 };
@@ -16,7 +16,7 @@ const regular = font(400);
 const medium = font(500);
 
 const INK = "#000000";
-const GROUND = "#e6e9e8";
+const GROUND = "#f3f5f4";
 const BALL = "#ff5a00";
 
 export function ogImage({ title, note }: { title: string; note?: string }) {
@@ -32,7 +32,7 @@ export function ogImage({ title, note }: { title: string; note?: string }) {
           justifyContent: "space-between",
           background: GROUND,
           color: INK,
-          padding: 64,
+          padding: 80,
           fontFamily: "Albert Sans",
         }}
       >
@@ -55,7 +55,7 @@ export function ogImage({ title, note }: { title: string; note?: string }) {
               fontSize: size,
               fontWeight: 500,
               lineHeight: 0.98,
-              letterSpacing: -size * 0.045,
+              letterSpacing: -size * 0.04,
               maxWidth: 1000,
               display: "flex",
               flexDirection: "column",
@@ -66,14 +66,6 @@ export function ogImage({ title, note }: { title: string; note?: string }) {
             ))}
           </div>
           {note && <div style={{ fontSize: 32, fontWeight: 400, letterSpacing: -0.6 }}>{note}</div>}
-        </div>
-
-        <div style={{ display: "flex", alignItems: "center", fontSize: 22, color: "#59605f" }}>
-          <div style={{ width: 2, height: 22, background: INK }} />
-          <div style={{ flex: 1, height: 2, background: INK }} />
-          <div style={{ padding: "0 18px" }}>2740 mm</div>
-          <div style={{ flex: 1, height: 2, background: INK }} />
-          <div style={{ width: 2, height: 22, background: INK }} />
         </div>
       </div>
     ),

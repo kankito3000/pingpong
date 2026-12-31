@@ -23,7 +23,7 @@ The name is a working name: it lives in `src/site.config.ts` and nowhere else.
 - Honesty about spots: a spot is `status: desk` until someone has played there. Never write a detail (surface, wind, light, crowd) that did not come from a visit or a listed source. Unknown stays unknown.
 - No invented people, quotes, groups or product recommendations. Named products appear only after Niko has used them outdoors.
 - Every article starts with the direct answer; `takeaways` hold the short version.
-- Design rules are not suggestions: one orange ball per screen and never as text; dividers are 2px white rules; frames use the table's 2740 × 1525 proportions; one typeface; sentence case; no stock photos; no all-caps labels, no pills, no card shadows.
+- Design rules are not suggestions: space separates things, never rules, boxes or cards; every page uses the `halves` split (name left, content right); four text sizes and three distances, all in `globals.css`; one orange ball per screen and never as text; photos use the table's 2740 × 1525 proportions; one typeface; sentence case; no stock photos.
 - Do not add a dependency for something 30 lines of code can do.
 - The map at `/map` shows Peter Ulrich's spots from pingpongmap.net. Always credit him and link to it. Publish only position, table count and type.
 - Do not build an app, a shop or a login. They are on the Later list in `ARCHITECTURE.md`, each behind a condition.
