@@ -27,6 +27,13 @@ export default function Page() {
               <strong>Spots.</strong> Public tables worth the trip, with the facts you need before you go.
             </li>
             <li>
+              <strong>Map.</strong> Every table on{" "}
+              <a href={site.map.url} rel="noopener">
+                {site.map.name}
+              </a>
+              , which players have been building since 2006. {site.map.author} runs it.
+            </li>
+            <li>
               <strong>Gear.</strong> What to carry, and what survives being used outside.
             </li>
             <li>
@@ -42,15 +49,6 @@ export default function Page() {
             Every spot says whether it has been played in person. A spot marked “not played yet” was written from
             public sources, which are listed on its page, and its details wait for a visit. Nothing is described as
             if someone stood there when nobody did.
-          </p>
-
-          <h2>What is not here</h2>
-          <p>
-            A map of every table. That exists, it has been built by players since 2006, and it is very good:{" "}
-            <a href={site.map.url} rel="noopener">
-              {site.map.name}
-            </a>
-            . We link to it instead of copying it.
           </p>
 
           <h2>Money</h2>

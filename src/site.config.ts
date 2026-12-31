@@ -36,13 +36,16 @@ export const site = {
     tiktok: "",
     youtube: "",
   },
-  /** The map of record. We link to it instead of rebuilding it. */
+  /** Where the dots on /map come from. Change savedOn whenever public/map-tables.json is refreshed. */
   map: {
     name: "pingpongmap.net",
     url: "https://pingpongmap.net/",
+    author: "Peter Ulrich",
+    savedOn: "2026-12-31",
   },
   nav: [
     { href: "/spots", label: "Spots" },
+    { href: "/map", label: "Map" },
     { href: "/gear", label: "Gear" },
     { href: "/stories", label: "Stories" },
     { href: "/play", label: "Play" },

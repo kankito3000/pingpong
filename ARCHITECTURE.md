@@ -18,6 +18,7 @@ visitor's email ──▶ server action ──▶ Supabase table `subscribers`
 | `/spots` | all cities and spots | |
 | `/spots/[city]` | `content/cities/*.mdx` | "Outdoor ping pong in …", spots, groups |
 | `/spots/[city]/[slug]` | `content/spots/<city>/*.mdx` | Plate, facts, notes, sources |
+| `/map` | `public/map-tables.json` | Peter Ulrich's spots as dots, drawn by `src/lib/tableMap.ts`. No base map |
 | `/gear`, `/stories`, `/play` | `content/<section>/*.mdx` | Shared templates in `ArticleViews.tsx` |
 | `/about`, `/brand` | hand-written pages | `/brand` is `noindex` |
 | `/sitemap.xml`, `/robots.txt`, `/feed.xml`, `/llms.txt` | generated from content | Drafts are left out |
@@ -48,7 +49,7 @@ Each item has a condition. Do not start one before its condition is met.
 | --- | --- | --- |
 | Photos and short video on spots | First Barcelona footage is cut | `cover` in the spot file; add a `video` field and a click-to-load embed |
 | Affiliate links | 3 gear guides are published | A `<Buy>` component for `.mdx` with `rel="sponsored"` and a visible disclosure |
-| Peter's map on city pages | Terms agreed in writing | `src/lib/map.ts`: one function, `getTables(city)`, cached with `use cache`; city pages render the result |
+| The map on city pages | The `/map` page has proved useful | Reuse `TableMap` with the city's bounds |
 | Groups and "who to play with" | 5 cities are covered | `groups` in the city file first; a Supabase table `groups` when people submit their own |
 | Spot reports from visitors | Someone asks for it | Supabase table `spot_reports` (spot code, note, photo), moderated before it shows |
 | Second language | Launch plus 3 months | A `[lang]` segment and `content/<lang>/` folders; addresses stay the same in English |

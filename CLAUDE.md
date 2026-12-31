@@ -25,5 +25,6 @@ The name is a working name: it lives in `src/site.config.ts` and nowhere else.
 - Every article starts with the direct answer; `takeaways` hold the short version.
 - Design rules are not suggestions: one orange ball per screen and never as text; dividers are 2px white rules; frames use the table's 2740 × 1525 proportions; one typeface; sentence case; no stock photos; no all-caps labels, no pills, no card shadows.
 - Do not add a dependency for something 30 lines of code can do.
-- Do not build a map, an app, a shop or a login. They are on the Later list in `ARCHITECTURE.md`, each behind a condition.
+- The map at `/map` shows Peter Ulrich's spots from pingpongmap.net. Always credit him and link to it. Publish only position, table count and type.
+- Do not build an app, a shop or a login. They are on the Later list in `ARCHITECTURE.md`, each behind a condition.
 - New words on the site follow the voice in `DESIGN.md`: short, warm, a bit dry. A friend at the table, not a sports shop.
