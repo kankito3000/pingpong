@@ -27,8 +27,8 @@ export default function Page() {
 
       <TableMap />
 
-      <div className="wrap pt-4 text-small text-steel">
-        <p className="max-w-[40rem]">
+      <div className="wrap halves">
+        <p className="max-w-[34rem] text-small text-steel md:col-start-2">
           Copied on {formatDate(site.map.savedOn)}, and we have not checked the dots ourselves. For photos and the
           newest tables, use {site.map.name}. The ones we write about are under{" "}
           <Link href="/spots" className="link">

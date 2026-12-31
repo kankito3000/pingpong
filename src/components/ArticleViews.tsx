@@ -7,9 +7,8 @@ import { articleLd, breadcrumbLd, pageMeta } from "@/lib/seo";
 import { ArticleList } from "./ArticleList";
 import { Breadcrumb } from "./Breadcrumb";
 import { JsonLd } from "./JsonLd";
-import { PageIntro } from "./PageIntro";
+import { PageIntro, Section } from "./PageIntro";
 import { Sources } from "./Sources";
-import { Label } from "./Status";
 
 /* Gear, Stories and Play share one index layout and one article layout. */
 
@@ -45,8 +44,10 @@ export function ArticleIndex({ section, children }: { section: SectionName; chil
       <PageIntro title={c.title}>
         <p>{c.intro}</p>
       </PageIntro>
-      <div className="wrap">
-        <ArticleList articles={getArticles(section)} />
+      <div className="wrap halves">
+        <div className="md:col-start-2">
+          <ArticleList articles={getArticles(section)} />
+        </div>
       </div>
       {children}
     </>
@@ -81,44 +82,33 @@ export function ArticlePage({ section, slug }: { section: SectionName; slug: str
   const trail = [{ name: c.title, path: `/${section}` }];
 
   return (
-    <article className="wrap pt-10 md:pt-20">
-      <Breadcrumb trail={trail} />
-      <div className="grid-page mt-5 gap-y-10 md:mt-8">
-        <header className="col-span-full md:col-span-9">
-          <h1 className="text-title">{a.title}</h1>
-          <p className="mt-6 max-w-[38rem] text-lead md:mt-8">{a.description}</p>
-          <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-steel">
-            {a.status === "draft" && <Label>Draft</Label>}
-            <span>
-              {a.updated ? "Updated " : ""}
-              <time dateTime={a.updated ?? a.published}>{formatDate(a.updated ?? a.published)}</time>
-            </span>
-          </p>
-        </header>
+    <article className="stack">
+      <PageIntro title={a.title} before={<Breadcrumb trail={trail} />}>
+        <p>{a.description}</p>
+        <p className="mt-[var(--close)] text-small text-steel">
+          {a.status === "draft" && "Draft. "}
+          {a.updated ? "Updated " : ""}
+          <time dateTime={a.updated ?? a.published}>{formatDate(a.updated ?? a.published)}</time>
+        </p>
+      </PageIntro>
 
-        {a.takeaways.length > 0 && (
-          <aside
-            aria-label="The short version"
-            className="col-span-full md:order-last md:col-span-4 md:col-start-9"
-          >
-            <div className="rule-t pt-4 md:sticky md:top-8">
-              <h2 className="text-small font-medium">The short version</h2>
-              <ul className="mt-3 space-y-3 text-small md:text-body">
-                {a.takeaways.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-        )}
+      {a.takeaways.length > 0 && (
+        <Section id="short-version" title="The short version">
+          <ul className="max-w-[34rem] space-y-4">
+            {a.takeaways.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
-        <div className="col-span-full md:col-span-7">
-          <div className="prose">
-            <Mdx source={a.body} />
-          </div>
-          <Sources sources={a.sources} />
+      <div className="wrap halves">
+        <div className="prose md:col-start-2">
+          <Mdx source={a.body} />
         </div>
       </div>
+
+      <Sources sources={a.sources} />
       <JsonLd data={articleLd(a)} />
       <JsonLd data={breadcrumbLd([...trail, { name: a.title, path: a.href }])} />
     </article>

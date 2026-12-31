@@ -1,24 +1,21 @@
 @import "tailwindcss";
 
 /*
-  Ping Pong Unit — design tokens
+  Ping Pong Unit: design tokens. The reasoning is in DESIGN.md.
   ------------------------------------------------------------------
-  The identity comes from the public table itself:
-    ground    galvanised zinc, the cool grey of steel nets and table frames
-    line      the white of table markings; every rule on the site is one
+  One table in an empty park. The page is the open ground; almost nothing stands on it.
+    ground    pale zinc, bright enough to read in full sun
     ink       matt black, like a steel table top
     steel     secondary text
-    concrete  the mid grey of a park table; covers and share images
+    line      white, only as a marking on a black table
     ball      the only colour. Always a circle, one per screen, never text.
-  The full rationale is in DESIGN.md.
 */
 @theme {
   --color-*: initial;
-  --color-ground: #e6e9e8;
-  --color-line: #ffffff;
+  --color-ground: #f3f5f4;
   --color-ink: #000000;
   --color-steel: #59605f;
-  --color-concrete: #8d9195;
+  --color-line: #ffffff;
   --color-ball: #ff5a00;
   --color-transparent: transparent;
   --color-current: currentColor;
@@ -29,53 +26,34 @@
   --font-mono: initial;
   --font-serif: initial;
 
-  /* Type scale. One family, three weights (400 / 500 / 600). */
+  /* Four sizes. If something seems to need a fifth, it needs more space instead. */
   --text-*: initial;
-  --text-display: clamp(2.75rem, 1.2rem + 6.6vw, 7.5rem);
-  --text-display--line-height: 0.94;
-  --text-display--letter-spacing: -0.045em;
-  --text-display--font-weight: 500;
-
-  --text-title: clamp(2.375rem, 1.4rem + 4.2vw, 5rem);
-  --text-title--line-height: 0.98;
+  --text-title: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+  --text-title--line-height: 1.02;
   --text-title--letter-spacing: -0.04em;
   --text-title--font-weight: 500;
 
-  --text-heading: clamp(1.625rem, 1.2rem + 1.7vw, 2.5rem);
-  --text-heading--line-height: 1.08;
-  --text-heading--letter-spacing: -0.03em;
+  --text-heading: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --text-heading--line-height: 1.3;
+  --text-heading--letter-spacing: -0.02em;
   --text-heading--font-weight: 500;
 
-  --text-subhead: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --text-subhead--line-height: 1.2;
-  --text-subhead--letter-spacing: -0.02em;
-  --text-subhead--font-weight: 500;
-
-  --text-lead: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
-  --text-lead--line-height: 1.3;
-  --text-lead--letter-spacing: -0.02em;
-
-  --text-body: 1.0625rem;
-  --text-body--line-height: 1.55;
-  --text-body--letter-spacing: -0.005em;
+  --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-body--line-height: 1.6;
 
   --text-small: 0.9375rem;
-  --text-small--line-height: 1.4;
+  --text-small--line-height: 1.5;
 
-  --text-note: 0.8125rem;
-  --text-note--line-height: 1.35;
-
-  /* The unit: one regulation table is 2740 × 1525 mm. Every frame is this shape. */
+  /* Every photo and plan has the table's shape: 2740 × 1525 mm. */
   --aspect-table: 2740 / 1525;
-  --aspect-table-end: 1525 / 2740;
-
-  --ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
+/* Three distances. Close: one thing. Apart: two things. Section: a new subject. */
 :root {
-  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem);
-  --rule: 2px;
-  --section: clamp(4.5rem, 3rem + 7vw, 10rem);
+  --gutter: clamp(1.5rem, 5vw, 6rem);
+  --close: 1.5rem;
+  --apart: clamp(3rem, 2.25rem + 3vw, 5rem);
+  --section: clamp(7rem, 5rem + 9vw, 14rem);
 }
 
 @layer base {
@@ -83,20 +61,17 @@
     background: var(--color-ground);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 100%;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-feature-settings: "kern", "liga", "calt";
-    scroll-padding-top: 5rem;
+    caret-color: var(--color-ink);
+    scrollbar-color: var(--color-steel) var(--color-ground);
   }
 
   body {
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
-    letter-spacing: var(--text-body--letter-spacing);
-    font-weight: 400;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
@@ -104,8 +79,7 @@
 
   h1,
   h2,
-  h3,
-  h4 {
+  h3 {
     text-wrap: balance;
   }
 
@@ -122,7 +96,7 @@
 
   :focus-visible {
     outline: 2px solid var(--color-ink);
-    outline-offset: 3px;
+    outline-offset: 4px;
   }
 
   a {
@@ -130,7 +104,6 @@
     text-decoration: none;
   }
 
-  /* Numbers line up in columns and specs. */
   .nums,
   dd,
   time,
@@ -143,36 +116,36 @@
 
 @utility wrap {
   width: 100%;
-  max-width: 96rem;
+  max-width: 100rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-/* A white rule, drawn like a table marking. */
-@utility rule-t {
-  border-top: var(--rule) solid var(--color-line);
-}
-@utility rule-b {
-  border-bottom: var(--rule) solid var(--color-line);
+/* Subjects, one under the other, with a section's worth of ground between them. */
+@utility stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section);
 }
 
-/* Twelve columns on wide screens, four on phones. */
-@utility grid-page {
+/*
+  The one layout. The page is split down the middle, where the net would be:
+  what it is on the left, what it says on the right. On small screens they stack.
+*/
+@utility halves {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--close) var(--gutter);
+  align-items: start;
   @media (width >= 48rem) {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Text links: a rule under the words that thickens on hover. */
 @utility link {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
-  transition: text-decoration-color 120ms;
+  text-underline-offset: 0.25em;
   &:hover {
     text-decoration-thickness: 2px;
   }
@@ -180,90 +153,54 @@
 
 /* The ball. The one coloured thing on any screen. */
 @utility ball {
-  display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
+  display: block;
   border-radius: 9999px;
   background: var(--color-ball);
-  flex: none;
 }
 
-/* ------------------------------------------------------------- hero table */
+/* ------------------------------------------------------------- home table */
 
-.hero {
+.home-table {
   container-type: inline-size;
-  /*
-    The table is always shown whole. On a short screen it gets narrower and sits centred:
-    total height = table (1525) + two net overhangs (2 × 152.5) for every 2740 of width.
-  */
-  max-width: calc((100svh - 8.5rem) * 2740 / 1830);
-  min-width: min(100%, 40rem);
-  margin-inline: auto;
-  /* The net overhangs the table by 152.5 mm on each side; leave it room. */
-  padding-block: calc(152.5 / 2740 * 100cqw + 0.5rem);
+  /* The net overhangs the table by 152.5 mm on each side. */
+  padding-block: calc(152.5 / 2740 * 100%);
 }
 
-.hero-table {
+.home-table-top {
   position: relative;
   aspect-ratio: var(--aspect-table);
   background: var(--color-ink);
-  color: var(--color-line);
-  /* 20 mm edge line, to scale, but never thinner than 3px. */
-  border: max(3px, calc(20 / 2740 * 100cqw)) solid var(--color-line);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
 /* 3 mm centre line for doubles. */
-.hero-table::before {
+.home-table-top::after {
   content: "";
   position: absolute;
   inset-inline: 0;
   top: 50%;
-  height: max(1px, calc(3 / 2740 * 100cqw));
+  height: 1px;
   background: var(--color-line);
-  transform: translateY(-50%);
-  opacity: 0.9;
 }
 
-/* The net, seen from above, with its overhang. */
-.hero-net {
+.home-net {
   position: absolute;
+  z-index: 1;
   left: 50%;
-  top: calc(-152.5 / 2740 * 100cqw);
-  bottom: calc(-152.5 / 2740 * 100cqw);
-  width: 0;
-  border-left: max(2px, 0.22cqw) dashed var(--color-line);
-  transform: translateX(-50%);
+  inset-block: calc(-152.5 / 2740 * 100cqw);
+  width: 2px;
+  background: var(--color-line);
   mix-blend-mode: difference;
-  pointer-events: none;
+  transform: translateX(-50%);
 }
 
-.hero-half {
-  position: relative;
-  display: flex;
-  padding: 3.2cqw 3.4cqw;
-  font-size: clamp(2rem, 7.4cqw, 9rem);
-  line-height: 0.92;
-  letter-spacing: -0.05em;
-  font-weight: 500;
-}
-.hero-half:first-of-type {
-  align-items: flex-start;
-}
-.hero-half:last-of-type {
-  align-items: flex-end;
-}
-
-.hero-ball {
+.home-ball {
   position: absolute;
-  /* 40 mm, to scale, with a floor so it survives small screens. */
+  z-index: 2;
+  /* 40 mm to scale would vanish on a phone, so it has a floor. */
   width: max(14px, calc(40 / 2740 * 100cqw));
   aspect-ratio: 1;
-  border-radius: 9999px;
-  background: var(--color-ball);
   left: 81%;
   top: 27%;
   transform: translate(-50%, -50%);
@@ -271,7 +208,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* One legal serve: a bounce on each side of the net, then rest. */
-  .hero-ball {
+  .home-ball {
     animation: serve 1500ms 250ms both;
     transition:
       left 460ms cubic-bezier(0.3, 0, 0.6, 1),
@@ -316,176 +253,68 @@
   }
 }
 
-/* On a phone the table turns end-on and the net runs across the screen. */
-@media (width < 48rem) {
-  .hero {
-    padding-block: 0.75rem;
-    max-width: none;
-    min-width: 0;
-  }
-  .hero-table {
-    aspect-ratio: var(--aspect-table-end);
-    border-width: max(3px, calc(20 / 1525 * 100cqw));
-    grid-template-columns: none;
-    grid-template-rows: 1fr 1fr;
-  }
-  /* End-on, the headline runs across the centre line, so the line goes. */
-  .hero-table::before {
-    content: none;
-  }
-  .hero-net {
-    left: calc(-1 * var(--gutter) - 4px);
-    right: calc(-1 * var(--gutter) - 4px);
-    top: 50%;
-    bottom: auto;
-    width: auto;
-    height: 0;
-    border-left: 0;
-    border-top: 2px dashed var(--color-line);
-    transform: translateY(-50%);
-  }
-  .hero-half {
-    padding: 6cqw 6.5cqw;
-    font-size: 15.5cqw;
-  }
-  .hero-ball {
-    left: 74%;
-    top: 62%;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes serve {
-      0% {
-        left: 30%;
-        top: -3%;
-        scale: 2.1;
-        animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
-      }
-      26% {
-        left: 40%;
-        top: 22%;
-        scale: 1;
-        animation-timing-function: cubic-bezier(0.1, 0.5, 0.5, 1);
-      }
-      46% {
-        left: 52%;
-        top: 42%;
-        scale: 1.75;
-        animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
-      }
-      74% {
-        left: 68%;
-        top: 57%;
-        scale: 1;
-        animation-timing-function: cubic-bezier(0.1, 0.5, 0.5, 1);
-      }
-      100% {
-        left: 74%;
-        top: 62%;
-        scale: 1;
-      }
-    }
-  }
-}
-
 /* ------------------------------------------------------------------ prose */
 
 .prose {
-  max-width: 40rem;
-  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  line-height: 1.58;
+  max-width: 38rem;
 }
 .prose > * + * {
-  margin-top: 1.15em;
+  margin-top: 1.25em;
 }
 .prose h2 {
   font-size: var(--text-heading);
   line-height: var(--text-heading--line-height);
   letter-spacing: var(--text-heading--letter-spacing);
   font-weight: 500;
-  margin-top: 2.2em;
-  padding-top: 0.9em;
-  border-top: var(--rule) solid var(--color-line);
+}
+.prose * + h2 {
+  margin-top: var(--apart);
 }
 .prose h3 {
-  font-size: var(--text-subhead);
-  line-height: var(--text-subhead--line-height);
-  letter-spacing: var(--text-subhead--letter-spacing);
-  font-weight: 600;
-  margin-top: 1.9em;
+  font-weight: 500;
+}
+.prose * + h3 {
+  margin-top: 2.5em;
 }
 .prose h2 + *,
 .prose h3 + * {
-  margin-top: 0.7em;
+  margin-top: 0.75em;
 }
 .prose a {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.25em;
 }
 .prose a:hover {
   text-decoration-thickness: 2px;
 }
 .prose strong {
-  font-weight: 600;
-}
-.prose ul,
-.prose ol {
-  padding-left: 1.3em;
-}
-.prose ul {
-  list-style: none;
-  padding-left: 0;
-}
-.prose ul > li {
-  position: relative;
-  padding-left: 1.3em;
-}
-.prose ul > li::before {
-  content: "";
-  position: absolute;
-  left: 0.1em;
-  top: 0.72em;
-  width: 0.6em;
-  height: var(--rule);
-  background: var(--color-ink);
+  font-weight: 500;
 }
 .prose ol {
   list-style: decimal;
-}
-.prose ol > li::marker {
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
+  padding-left: 1.4em;
 }
 .prose li + li {
-  margin-top: 0.45em;
+  margin-top: 0.75em;
 }
 .prose blockquote {
-  font-size: var(--text-lead);
-  line-height: var(--text-lead--line-height);
-  letter-spacing: var(--text-lead--letter-spacing);
-  font-weight: 500;
-  padding-left: 1em;
-  border-left: var(--rule) solid var(--color-ink);
-  margin-block: 1.6em;
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+  letter-spacing: var(--text-heading--letter-spacing);
+  margin-block: var(--apart);
 }
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--text-small);
 }
 .prose th,
 .prose td {
   text-align: left;
   vertical-align: top;
-  padding: 0.6em 1em 0.6em 0;
-  border-top: var(--rule) solid var(--color-line);
+  padding: 0.6em 1.5em 0.6em 0;
 }
 .prose th {
-  font-weight: 500;
+  font-weight: 400;
   color: var(--color-steel);
-}
-.prose hr {
-  border: 0;
-  border-top: var(--rule) solid var(--color-line);
-  margin-block: 2.4em;
 }

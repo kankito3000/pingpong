@@ -19,9 +19,9 @@ export default function Page() {
         </p>
       </PageIntro>
 
-      <div className="wrap grid-page gap-y-12">
-        <div className="prose col-span-full md:col-span-7">
-          <h2 className="!mt-0">What is here</h2>
+      <div className="wrap halves">
+        <div className="prose md:col-start-2">
+          <h2>What is here</h2>
           <ul>
             <li>
               <strong>Spots.</strong> Public tables worth the trip, with the facts you need before you go.
@@ -65,18 +65,18 @@ export default function Page() {
 
           <h2>How it looks</h2>
           <p>
-            Every frame on the site has the proportions of one table, 2740 by 1525 millimetres. The rules are
-            white, like table markings. The only colour is the ball. The typeface is Albert Sans, drawn in
-            Copenhagen by Andreas Rasmussen. The whole system is on the <Link href="/brand">identity page</Link>.
+            Mostly empty, on purpose. Every photo has the proportions of one table, 2740 by 1525 millimetres. The
+            only colour is the ball. The typeface is Albert Sans, drawn in Copenhagen by Andreas Rasmussen. The
+            whole system is on the <Link href="/brand">identity page</Link>.
           </p>
         </div>
-
-        <aside className="col-span-full md:col-span-4 md:col-start-9" aria-label="Mission">
-          <p className="rule-t pt-4 text-heading">
-            Unite the outdoor ping pong community of the world. Create iconic spots all over it.
-          </p>
-        </aside>
       </div>
+
+      <p className="wrap max-w-none text-title">
+        <span className="block max-w-[22ch]">
+          Unite the outdoor ping pong community of the world. Create iconic spots all over it.
+        </span>
+      </p>
     </>
   );
 }

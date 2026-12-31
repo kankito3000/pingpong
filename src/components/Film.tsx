@@ -30,13 +30,13 @@ export function Film({ youtube, title }: { youtube: string; title: string }) {
       className="group relative block aspect-table w-full bg-ink text-left text-line focus-visible:outline-offset-4"
     >
       <span className="absolute left-[4%] top-[7%] max-w-[70%] text-heading">{title}</span>
-      <span className="absolute bottom-[7%] left-[4%] flex items-center gap-3 text-subhead">
+      <span className="absolute bottom-[7%] left-[4%] flex items-center gap-3 font-medium">
         <svg viewBox="0 0 20 20" className="size-[0.9em] fill-current" aria-hidden="true">
           <path d="M3 1.5v17l15-8.5z" />
         </svg>
-        <span className="underline-offset-[0.25em] decoration-2 group-hover:underline">Play film</span>
+        <span className="underline-offset-[0.25em] decoration-1 group-hover:underline">Play film</span>
       </span>
-      <span className="absolute bottom-[7%] right-[4%] text-note opacity-70">Plays from YouTube</span>
+      <span className="absolute bottom-[7%] right-[4%] text-small">Plays from YouTube</span>
     </button>
   );
 }

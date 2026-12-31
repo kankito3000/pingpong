@@ -3,11 +3,10 @@
 import { useRef } from "react";
 
 /*
-  The home table. The headline is a rally: one sentence on each side of the net.
-  On load the ball makes one legal serve (a bounce on each side) and comes to rest.
-  Tap or click anywhere on the table and the ball is played there.
+  One table on open ground, to scale. On load the ball makes one legal serve
+  (a bounce on each side) and comes to rest. Tap the table and the ball is played there.
 */
-export function HeroTable({ lines }: { lines: readonly [string, string] }) {
+export function HeroTable() {
   const ball = useRef<HTMLSpanElement>(null);
 
   function play(e: React.PointerEvent<HTMLDivElement>) {
@@ -29,14 +28,10 @@ export function HeroTable({ lines }: { lines: readonly [string, string] }) {
   }
 
   return (
-    <div className="hero">
-      <div className="hero-table" onPointerDown={play}>
-        <h1 className="contents">
-          <span className="hero-half">{lines[0]} </span>
-          <span className="hero-half">{lines[1]}</span>
-        </h1>
-        <span className="hero-net" aria-hidden="true" />
-        <span ref={ball} className="hero-ball" aria-hidden="true" />
+    <div className="home-table" aria-hidden="true">
+      <div className="home-table-top" onPointerDown={play}>
+        <span className="home-net" />
+        <span ref={ball} className="ball home-ball" />
       </div>
     </div>
   );

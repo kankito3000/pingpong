@@ -14,7 +14,7 @@ export function UnitDrawing({ className }: { className?: string }) {
   const vbH = y0 + W + 620;
   const hair = { stroke: "var(--color-ink)", strokeWidth: 1.25, vectorEffect: "non-scaling-stroke" as const };
   // Sizes are in drawing units (millimetres). Phones get larger figures so they stay readable.
-  const label = { fill: "var(--color-steel)", className: "nums text-[130px] md:text-[78px]" };
+  const label = { fill: "var(--color-steel)", className: "nums text-[130px] md:text-[72px]" };
 
   return (
     <svg viewBox={`0 0 ${vbW} ${vbH}`} className={className} role="img" aria-labelledby="unit-title">
@@ -24,15 +24,6 @@ export function UnitDrawing({ className }: { className?: string }) {
 
       {/* table */}
       <rect x={x0} y={y0} width={L} height={W} fill="var(--color-ink)" />
-      <rect
-        x={x0 + 10}
-        y={y0 + 10}
-        width={L - 20}
-        height={W - 20}
-        fill="none"
-        stroke="var(--color-line)"
-        strokeWidth={unit.edgeLine}
-      />
       <line x1={x0} y1={y0 + W / 2} x2={x0 + L} y2={y0 + W / 2} stroke="var(--color-line)" strokeWidth={6} />
       {/* net */}
       <line x1={x0 + L / 2} y1={y0 - O} x2={x0 + L / 2} y2={y0 + W + O} stroke="var(--color-ink)" strokeWidth={14} />
@@ -76,7 +67,7 @@ export function UnitDrawing({ className }: { className?: string }) {
         </text>
       </g>
       {/* ball */}
-      <text x={x0 + L * 0.79 + 70} y={y0 + W * 0.3 + 26} fill="var(--color-line)" className="nums text-[130px] md:text-[78px]">
+      <text x={x0 + L * 0.79 + 70} y={y0 + W * 0.3 + 26} fill="var(--color-line)" className="nums text-[130px] md:text-[72px]">
         40
       </text>
     </svg>

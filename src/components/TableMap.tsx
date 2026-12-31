@@ -53,9 +53,9 @@ export function TableMap() {
   const kinds = picked && types.filter((t) => t.flag & picked.flags).map((t) => t.label.toLowerCase());
 
   return (
-    <div>
-      <div className="wrap flex flex-wrap gap-x-10 gap-y-1 pb-3 text-small">
-        <div role="group" aria-label="Show" className="flex flex-wrap gap-x-5">
+    <div className="mt-[calc(var(--apart)-var(--section))]">
+      <div className="wrap halves !gap-y-2 pb-[var(--close)] text-small">
+        <div role="group" aria-label="Show" className="flex flex-wrap gap-x-6">
           {types.map((t) => (
             <button
               key={t.label}
@@ -66,20 +66,20 @@ export function TableMap() {
                 setFlag(t.flag);
                 map.current?.filter(t.flag);
               }}
-              className="cursor-pointer py-2 text-steel underline-offset-[0.3em] decoration-2 hover:text-ink aria-pressed:font-medium aria-pressed:text-ink aria-pressed:underline"
+              className="cursor-pointer py-2.5 text-steel underline-offset-[0.3em] decoration-1 hover:text-ink aria-pressed:text-ink aria-pressed:underline"
             >
               {t.label}
             </button>
           ))}
         </div>
-        <div role="group" aria-label="Go to" className="flex flex-wrap gap-x-5">
+        <div role="group" aria-label="Go to" className="flex flex-wrap gap-x-6">
           {places.map((p) => (
             <button
               key={p.name}
               type="button"
               disabled={!ready}
               onClick={() => map.current?.show(p.bounds)}
-              className="cursor-pointer py-2 underline-offset-[0.3em] decoration-2 hover:underline"
+              className="cursor-pointer py-2.5 text-steel hover:text-ink"
             >
               {p.name}
             </button>
@@ -87,7 +87,7 @@ export function TableMap() {
         </div>
       </div>
 
-      <div className="rule-t rule-b relative h-[68svh] min-h-[22rem]">
+      <div className="relative h-[76svh] min-h-[24rem]">
         <canvas
           ref={canvas}
           tabIndex={0}
@@ -102,11 +102,11 @@ export function TableMap() {
         )}
         {ready && (
           <>
-            <div className="nums pointer-events-none absolute bottom-4 left-[var(--gutter)] bg-ground px-2 py-1.5 text-note text-steel">
-              <span className="mb-1 block h-[7px] border-2 border-t-0 border-ink" style={{ width: view.width }} />
+            <div className="nums pointer-events-none absolute bottom-4 left-[var(--gutter)] text-small text-steel">
+              <span className="mb-1.5 block h-[7px] border border-t-0 border-ink" style={{ width: view.width }} />
               {view.metres >= 1000 ? `${number.format(view.metres / 1000)} km` : `${view.metres} m`}
             </div>
-            <div className="absolute right-[var(--gutter)] bottom-4 grid gap-1.5">
+            <div className="absolute right-[calc(var(--gutter)-0.75rem)] bottom-1 grid">
               {(
                 [
                   ["Zoom in", "+", 1.6],
@@ -118,7 +118,7 @@ export function TableMap() {
                   type="button"
                   aria-label={label}
                   onClick={() => map.current?.zoom(factor)}
-                  className="size-11 cursor-pointer border-2 border-line bg-ground text-subhead"
+                  className="size-11 cursor-pointer text-heading"
                 >
                   {sign}
                 </button>
@@ -128,7 +128,7 @@ export function TableMap() {
         )}
       </div>
 
-      <div className="wrap flex flex-wrap justify-between gap-x-10 gap-y-1 pt-4">
+      <div className="wrap halves !gap-y-2 pt-[var(--close)]">
         <p role="status">
           {picked ? (
             <>
@@ -137,7 +137,7 @@ export function TableMap() {
                 href={`https://www.google.com/maps?q=${picked.lat},${picked.lon}`}
                 target="_blank"
                 rel="noopener"
-                className="link font-medium"
+                className="link"
               >
                 Open in Google Maps
               </a>
@@ -147,7 +147,7 @@ export function TableMap() {
           )}
         </p>
         {ready && (
-          <p className="nums text-steel">
+          <p className="nums text-steel max-md:order-first">
             {count(view.spots, "spot")}, {count(view.tables, "table")} in view
           </p>
         )}

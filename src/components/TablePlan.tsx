@@ -1,8 +1,7 @@
 import { unit } from "@/site.config";
 
 /*
-  A plan drawing of a spot: its tables seen from above, drawn to the unit's proportions
-  inside a frame that is itself table-shaped (2740 × 1525).
+  A plan drawing of a spot: its tables seen from above, to scale, straight on the page.
 
   It is a pictogram, not a survey. It shows how many tables there are, not where they stand.
   When a spot has no count yet, one table is drawn in outline.
@@ -11,7 +10,7 @@ import { unit } from "@/site.config";
 const L = unit.length;
 const W = unit.width;
 const OVER = unit.netOverhang;
-const FRAME = { w: 2740 * 5, h: 1525 * 5 }; // 13.7 m × 7.6 m of ground
+const GROUND = 2740 * 4; // 11 m of open ground across
 
 function Table({ x, y, upright, ghost }: { x: number; y: number; upright: boolean; ghost: boolean }) {
   const w = upright ? W : L;
@@ -50,18 +49,7 @@ function Table({ x, y, upright, ghost }: { x: number; y: number; upright: boolea
   );
 }
 
-export function TablePlan({
-  tables,
-  className,
-  title,
-  close = false,
-}: {
-  tables: number | null;
-  className?: string;
-  title?: string;
-  /** Draw the tables larger, for small sizes such as list rows. */
-  close?: boolean;
-}) {
+export function TablePlan({ tables, className }: { tables: number | null; className?: string }) {
   const ghost = tables === null;
   const n = Math.min(tables ?? 1, 12);
   // Three or more tables stand side by side, end-on, the way parks usually set them out.
@@ -75,25 +63,13 @@ export function TablePlan({
 
   const blockW = perRow * tw + (perRow - 1) * gapX;
   const blockH = rows * th + (rows - 1) * gapY;
-  // Fit the block into the frame with air around it.
-  const scale = close
-    ? Math.min((FRAME.w * 0.96) / blockW, (FRAME.h * 0.8) / blockH, 2.1)
-    : Math.min((FRAME.w * 0.74) / blockW, (FRAME.h * 0.6) / blockH, 1);
-  const vbW = FRAME.w / scale;
-  const vbH = FRAME.h / scale;
-  // In lists the plan starts at the left edge so rows line up; on a plate it is centred.
-  const x0 = close ? OVER : (vbW - blockW) / 2;
-  const y0 = (vbH - blockH) / 2;
+  // The ground stays the same size, so a table is the same size on every page until a spot needs more room.
+  const vbW = Math.max(GROUND, blockW + 2 * OVER);
+  const vbH = blockH + 2 * OVER + 80;
 
   const items = Array.from({ length: n }, (_, i) => {
     const row = Math.floor(i / perRow);
-    const col = i % perRow;
-    const inRow = row === rows - 1 ? n - perRow * (rows - 1) : perRow;
-    const rowW = inRow * tw + (inRow - 1) * gapX;
-    return {
-      x: x0 + (blockW - rowW) / 2 + col * (tw + gapX),
-      y: y0 + row * (th + gapY),
-    };
+    return { x: OVER + (i % perRow) * (tw + gapX), y: OVER + 40 + row * (th + gapY) };
   });
 
   return (
@@ -101,8 +77,7 @@ export function TablePlan({
       viewBox={`0 0 ${vbW} ${vbH}`}
       className={className}
       role="img"
-      aria-label={title ?? (ghost ? "Table count not known yet" : `${n} ${n === 1 ? "table" : "tables"}, seen from above`)}
-      preserveAspectRatio={close ? "xMinYMid meet" : "xMidYMid meet"}
+      aria-label={ghost ? "Table count not known yet" : `${n} ${n === 1 ? "table" : "tables"}, seen from above`}
     >
       {items.map((p, i) => (
         <Table key={i} x={p.x} y={p.y} upright={upright} ghost={ghost} />
